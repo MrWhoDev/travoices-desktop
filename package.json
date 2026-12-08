@@ -1,0 +1,83 @@
+{
+  "name": "travoices-desktop",
+  "productName": "TRAVoices",
+  "version": "1.0.0",
+  "description": "TRAVoices for Mac and Windows: live voice translation calls, communities and messages.",
+  "homepage": "https://travoices-bu4.pages.dev",
+  "author": {
+    "name": "TRAVoices",
+    "email": "support@travoices.xyz"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac --universal",
+    "dist:win": "electron-builder --win --x64",
+    "release:mac": "electron-builder --mac --universal --publish always",
+    "release:win": "electron-builder --win --x64 --publish always"
+  },
+  "devDependencies": {
+    "electron": "^45.3.3",
+    "electron-builder": "^26.15.6"
+  },
+  "build": {
+    "appId": "xyz.travoices.desktop",
+    "productName": "TRAVoices",
+    "copyright": "© TRAVoices",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "picker-preload.js",
+      "picker.html",
+      "offline.html",
+      "assets/**",
+      "package.json"
+    ],
+    "mac": {
+      "icon": "build/icon-mac.png",
+      "category": "public.app-category.social-networking",
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "notarize": false,
+      "artifactName": "TRAVoices-mac.${ext}",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "TRAVoices uses the microphone so people in your call can hear you, translated into their language.",
+        "NSCameraUsageDescription": "TRAVoices uses the camera only when you turn on video in a call.",
+        "NSCameraUseContinuityCameraDeviceType": true,
+        "NSAudioCaptureUsageDescription": "TRAVoices shares your computer's sound only when you share your screen with sound."
+      }
+    },
+    "dmg": {
+      "title": "TRAVoices",
+      "artifactName": "TRAVoices-mac.${ext}"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "TRAVoices-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TRAVoices",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "TRAVoices-Setup.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "MrWhoDev",
+      "repo": "travoices-desktop",
+      "releaseType": "release"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Share your screen</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0A0B0D; color: #F2F2EE; font: 14px/1.4 -apple-system, "Segoe UI", system-ui, sans-serif; display: flex; flex-direction: column; height: 100vh; }
+  header { padding: 18px 20px 8px; }
+  h1 { margin: 0 0 4px; font-size: 18px; font-weight: 650; }
+  p { margin: 0; color: #A9ADB4; font-size: 13px; }
+  .tabs { display: flex; gap: 6px; padding: 10px 20px 0; }
+  .tab { border: 1px solid #23262B; background: #121418; color: #A9ADB4; border-radius: 999px; padding: 7px 14px; cursor: pointer; font: inherit; }
+  .tab[aria-selected="true"] { background: #C6F36B; border-color: #C6F36B; color: #0A0B0D; font-weight: 600; }
+  main { flex: 1; overflow: auto; padding: 14px 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; align-content: start; }
+  .src { border: 2px solid #23262B; background: #121418; border-radius: 12px; padding: 8px; cursor: pointer; text-align: start; color: inherit; font: inherit; }
+  .src:hover { border-color: #3A3E44; }
+  .src[aria-pressed="true"] { border-color: #C6F36B; }
+  .src img, .src .ph { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #000; border-radius: 8px; display: block; }
+  .src span { display: block; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  footer { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 20px; border-top: 1px solid #23262B; }
+  button.act { min-height: 38px; padding: 0 18px; border-radius: 10px; border: 1px solid #23262B; background: #121418; color: #F2F2EE; font: inherit; cursor: pointer; }
+  button.act.primary { background: #C6F36B; border-color: #C6F36B; color: #0A0B0D; font-weight: 650; }
+  button.act:disabled { opacity: .45; cursor: default; }
+  .empty { color: #A9ADB4; grid-column: 1 / -1; padding: 30px 0; text-align: center; }
+  :focus-visible { outline: 3px solid #E2FFA6; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="t">Share your screen</h1>
+  <p id="s">Pick a whole screen or a single window.</p>
+</header>
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="tab-screen" aria-selected="true">Screens</button>
+  <button class="tab" role="tab" id="tab-window" aria-selected="false">Windows</button>
+</div>
+<main id="grid" aria-live="polite"></main>
+<footer>
+  <button class="act" id="cancel">Cancel</button>
+  <button class="act primary" id="share" disabled>Share</button>
+</footer>
+<script>
+  const ar = (navigator.language || '').startsWith('ar');
+  if (ar) {
+    document.documentElement.lang = 'ar';
+    document.documentElement.dir = 'rtl';
+    document.title = 'شارك شاشتك';
+    document.getElementById('t').textContent = 'شارك شاشتك';
+    document.getElementById('s').textContent = 'اختر شاشة كاملة أو نافذة وحدة.';
+    document.getElementById('tab-screen').textContent = 'الشاشات';
+    document.getElementById('tab-window').textContent = 'النوافذ';
+    document.getElementById('cancel').textContent = 'إلغاء';
+    document.getElementById('share').textContent = 'شارك';
+  }
+  let all = [];
+  let tab = 'screen';
+  let chosen = null;
+  const grid = document.getElementById('grid');
+  const share = document.getElementById('share');
+
+  function render() {
+    grid.textContent = '';
+    const items = all.filter((s) => (tab === 'screen') === s.screen);
+    if (!items.length) {
+      const e = document.createElement('div');
+      e.className = 'empty';
+      e.textContent = ar ? 'ما في شي هنا.' : 'Nothing to show here.';
+      grid.appendChild(e);
+    }
+    for (const s of items) {
+      const b = document.createElement('button');
+      b.className = 'src';
+      b.setAttribute('aria-pressed', String(chosen === s.id));
+      if (s.thumb) {
+        const img = document.createElement('img');
+        img.src = s.thumb;
+        img.alt = '';
+        b.appendChild(img);
+      } else {
+        const ph = document.createElement('div');
+        ph.className = 'ph';
+        b.appendChild(ph);
+      }
+      const n = document.createElement('span');
+      n.textContent = s.name;
+      b.appendChild(n);
+      b.onclick = () => { chosen = s.id; share.disabled = false; render(); };
+      b.ondblclick = () => window.picker.choose(s.id);
+      grid.appendChild(b);
+    }
+  }
+  for (const k of ['screen', 'window']) {
+    document.getElementById('tab-' + k).onclick = () => {
+      tab = k;
+      for (const t of ['screen', 'window']) document.getElementById('tab-' + t).setAttribute('aria-selected', String(t === k));
+      render();
+    };
+  }
+  document.getElementById('cancel').onclick = () => window.picker.choose(null);
+  share.onclick = () => { if (chosen) window.picker.choose(chosen); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.picker.choose(null); });
+  window.picker.list().then((list) => { all = list || []; render(); });
+</script>
+</body>
+</html>
