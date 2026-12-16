@@ -1,8 +1,8 @@
 'use strict';
 /**
- * The small, safe bridge the TRAVoices site can use inside the desktop app
+ * The small, safe bridge the Kalamly site can use inside the desktop app
  * (window.travoicesDesktop). Nothing else from the computer is reachable from the page,
- * and only the TRAVoices site gets it (the main process checks the sender too).
+ * and only the Kalamly site gets it (the main process checks the sender too).
  */
 const { contextBridge, ipcRenderer } = require('electron');
 

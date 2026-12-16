@@ -1,5 +1,5 @@
 # Lives in the public repo MrWhoDev/travoices-desktop (pushed there by `npm run desktop:publish`
-# from the main project). On every push it builds TRAVoices for Mac (.dmg) and Windows (.exe)
+# from the main project). On every push it builds Kalamly for Mac (.dmg) and Windows (.exe)
 # and attaches them to the release for the version in package.json. The site's /download page
 # reads the latest release. A version that's already fully released isn't built again.
 name: Build and release
@@ -25,15 +25,15 @@ jobs:
         run: |
           V=$(node -p "require('./package.json').version")
           if NAMES=$(gh release view "v$V" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' 2>/dev/null); then
-            if echo "$NAMES" | grep -qx 'TRAVoices-mac.dmg' && echo "$NAMES" | grep -qx 'TRAVoices-Setup.exe'; then
+            if echo "$NAMES" | grep -qx 'Kalamly-mac.dmg' && echo "$NAMES" | grep -qx 'Kalamly-Setup.exe'; then
               echo "v$V is already released, nothing to build."
               echo "build=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
           else
             gh release create "v$V" --repo "$GITHUB_REPOSITORY" \
-              --title "TRAVoices $V" \
-              --notes "TRAVoices for Mac and Windows, version $V. Download: https://travoices-bu4.pages.dev/download"
+              --title "Kalamly $V" \
+              --notes "Kalamly for Mac and Windows, version $V. Download: https://kalamly.net/download"
           fi
           echo "build=true" >> "$GITHUB_OUTPUT"
 

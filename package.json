@@ -1,12 +1,12 @@
 {
   "name": "travoices-desktop",
-  "productName": "TRAVoices",
+  "productName": "Kalamly",
   "version": "1.0.0",
-  "description": "TRAVoices for Mac and Windows: live voice translation calls, communities and messages.",
-  "homepage": "https://travoices-bu4.pages.dev",
+  "description": "Kalamly for Mac and Windows: live voice translation calls, communities and messages.",
+  "homepage": "https://kalamly.net",
   "author": {
-    "name": "TRAVoices",
-    "email": "support@travoices.xyz"
+    "name": "Kalamly",
+    "email": "support@kalamly.org"
   },
   "license": "UNLICENSED",
   "private": true,
@@ -24,8 +24,8 @@
   },
   "build": {
     "appId": "xyz.travoices.desktop",
-    "productName": "TRAVoices",
-    "copyright": "© TRAVoices",
+    "productName": "Kalamly",
+    "copyright": "© Kalamly",
     "directories": {
       "output": "dist",
       "buildResources": "build"
@@ -46,32 +46,32 @@
       "identity": "-",
       "hardenedRuntime": false,
       "notarize": false,
-      "artifactName": "TRAVoices-mac.${ext}",
+      "artifactName": "Kalamly-mac.${ext}",
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "TRAVoices uses the microphone so people in your call can hear you, translated into their language.",
-        "NSCameraUsageDescription": "TRAVoices uses the camera only when you turn on video in a call.",
+        "NSMicrophoneUsageDescription": "Kalamly uses the microphone so people in your call can hear you, translated into their language.",
+        "NSCameraUsageDescription": "Kalamly uses the camera only when you turn on video in a call.",
         "NSCameraUseContinuityCameraDeviceType": true,
-        "NSAudioCaptureUsageDescription": "TRAVoices shares your computer's sound only when you share your screen with sound."
+        "NSAudioCaptureUsageDescription": "Kalamly shares your computer's sound only when you share your screen with sound."
       }
     },
     "dmg": {
-      "title": "TRAVoices",
-      "artifactName": "TRAVoices-mac.${ext}"
+      "title": "Kalamly",
+      "artifactName": "Kalamly-mac.${ext}"
     },
     "win": {
       "icon": "build/icon.png",
       "target": [{ "target": "nsis", "arch": ["x64"] }],
-      "artifactName": "TRAVoices-Setup.${ext}"
+      "artifactName": "Kalamly-Setup.${ext}"
     },
     "nsis": {
       "oneClick": true,
       "perMachine": false,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "TRAVoices",
+      "shortcutName": "Kalamly",
       "runAfterFinish": true,
       "deleteAppDataOnUninstall": false,
-      "artifactName": "TRAVoices-Setup.${ext}"
+      "artifactName": "Kalamly-Setup.${ext}"
     },
     "publish": {
       "provider": "github",

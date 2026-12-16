@@ -1,8 +1,8 @@
 'use strict';
 /**
- * TRAVoices desktop app (Mac + Windows).
+ * Kalamly desktop app (Mac + Windows).
  *
- * The app shows the live TRAVoices site in its own window, so every site update reaches
+ * The app shows the live Kalamly site in its own window, so every site update reaches
  * the app at once. On top of the site it adds what a browser tab can't do well:
  *  - keeps running in the background (tray on Windows, Dock on Mac): messages and calls keep arriving
  *  - calls keep going when the window is minimised (no background throttling) and the computer
@@ -11,7 +11,7 @@
  *  - unread badge on the Dock / taskbar
  *  - links to other sites open in the normal browser
  *
- * Security: the page gets no Node.js access (contextIsolation + sandbox). Only the TRAVoices
+ * Security: the page gets no Node.js access (contextIsolation + sandbox). Only the Kalamly
  * site can use the microphone, camera, screen sharing or the small bridge in preload.js.
  */
 const {
@@ -21,7 +21,7 @@ const {
 const path = require('path');
 const fs = require('fs');
 
-const SITE = 'https://travoices-bu4.pages.dev';
+const SITE = 'https://kalamly.net';
 const ORIGIN = new URL(SITE).origin;
 const START_URL = `${SITE}/app`;
 const DOWNLOAD_PAGE = `${SITE}/download`;
@@ -83,8 +83,8 @@ function createWindow() {
     minWidth: 380,
     minHeight: 560,
     show: false,
-    title: 'TRAVoices',
-    backgroundColor: '#0A0B0D',
+    title: 'Kalamly',
+    backgroundColor: '#081214',
     autoHideMenuBar: true,
     icon: isMac ? undefined : path.join(__dirname, 'assets', 'icon.png'),
     webPreferences: {
@@ -101,9 +101,9 @@ function createWindow() {
   win.once('ready-to-show', () => win.show());
 
   const wc = win.webContents;
-  wc.setUserAgent(`${wc.getUserAgent()} TRAVoicesDesktop/${app.getVersion()}`);
+  wc.setUserAgent(`${wc.getUserAgent()} KalamlyDesktop/${app.getVersion()}`);
 
-  // Only TRAVoices pages open inside the app; everything else goes to the normal browser
+  // Only Kalamly pages open inside the app; everything else goes to the normal browser
   wc.on('will-navigate', (e, url) => {
     if (isOurs(url) || isLocalFile(url)) return;
     e.preventDefault();
@@ -124,7 +124,7 @@ function createWindow() {
 
   win.on('close', (e) => {
     saveBounds();
-    // Closing the window keeps TRAVoices running (like Discord): messages and calls still arrive
+    // Closing the window keeps Kalamly running (like Discord): messages and calls still arrive
     if (!quitting) {
       e.preventDefault();
       win.hide();
@@ -199,7 +199,7 @@ function pickSource(sources) {
       minimizable: false,
       maximizable: false,
       title: 'Share your screen',
-      backgroundColor: '#0A0B0D',
+      backgroundColor: '#081214',
       autoHideMenuBar: true,
       webPreferences: {
         preload: path.join(__dirname, 'picker-preload.js'),
@@ -250,7 +250,7 @@ ipcMain.on('tv:badge', (e, n) => {
   if (isMac) app.dock?.setBadge(count ? String(count) : '');
   else app.setBadgeCount(count);
   if (isWin && win) win.setOverlayIcon(count ? badgeDot() : null, count ? `${count} unread` : '');
-  if (tray) tray.setToolTip(count ? `TRAVoices (${count})` : 'TRAVoices');
+  if (tray) tray.setToolTip(count ? `Kalamly (${count})` : 'Kalamly');
 });
 
 ipcMain.on('tv:focus', (e) => { if (fromSite(e)) showWindow(); });
@@ -280,7 +280,7 @@ function badgeDot() {
 function setupMenu() {
   const template = [
     ...(isMac ? [{
-      label: 'TRAVoices',
+      label: 'Kalamly',
       submenu: [
         { role: 'about' },
         { type: 'separator' },
@@ -310,7 +310,7 @@ function setupMenu() {
     {
       role: 'help',
       submenu: [
-        { label: 'TRAVoices website', click: () => openExternal(SITE) },
+        { label: 'Kalamly website', click: () => openExternal(SITE) },
         { label: 'Check for updates', click: () => checkForUpdate(true) },
       ],
     },
@@ -322,9 +322,9 @@ function setupTray() {
   if (isMac) return; // the Dock does this on Mac
   const img = nativeImage.createFromPath(path.join(__dirname, 'assets', 'tray.png'));
   tray = new Tray(img.isEmpty() ? nativeImage.createEmpty() : img);
-  tray.setToolTip('TRAVoices');
+  tray.setToolTip('Kalamly');
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Open TRAVoices', click: showWindow },
+    { label: 'Open Kalamly', click: showWindow },
     { type: 'separator' },
     { label: 'Quit', click: () => { quitting = true; app.quit(); } },
   ]));
@@ -353,12 +353,12 @@ async function checkForUpdate(manual) {
         buttons: ['Download', 'Later'],
         defaultId: 0,
         cancelId: 1,
-        message: 'A new version of TRAVoices is available',
+        message: 'A new version of Kalamly is available',
         detail: `Version ${String(j.tag_name).replace(/^v/, '')} is ready. You have ${app.getVersion()}.`,
       });
       if (response === 0) openExternal(DOWNLOAD_PAGE);
     } else if (manual) {
-      await dialog.showMessageBox(win ?? undefined, { type: 'info', message: 'TRAVoices is up to date', detail: `Version ${app.getVersion()}` });
+      await dialog.showMessageBox(win ?? undefined, { type: 'info', message: 'Kalamly is up to date', detail: `Version ${app.getVersion()}` });
     }
   } catch {
     if (manual) await dialog.showMessageBox(win ?? undefined, { type: 'warning', message: "Couldn't check for updates", detail: 'Check your internet connection and try again.' });
