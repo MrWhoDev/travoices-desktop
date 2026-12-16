@@ -1,7 +1,7 @@
 'use strict';
 /**
  * The small, safe bridge the Kalamly site can use inside the desktop app
- * (window.travoicesDesktop). Nothing else from the computer is reachable from the page,
+ * (window.kalamlyDesktop). Nothing else from the computer is reachable from the page,
  * and only the Kalamly site gets it (the main process checks the sender too).
  */
 const { contextBridge, ipcRenderer } = require('electron');
@@ -14,7 +14,7 @@ const ORIGIN = arg('tv-origin');
 const VERSION = arg('tv-version');
 
 if (ORIGIN && location.origin === ORIGIN) {
-  contextBridge.exposeInMainWorld('travoicesDesktop', {
+  contextBridge.exposeInMainWorld('kalamlyDesktop', {
     platform: process.platform,
     version: VERSION,
     /** Unread count on the Dock / taskbar (0 clears it). */
